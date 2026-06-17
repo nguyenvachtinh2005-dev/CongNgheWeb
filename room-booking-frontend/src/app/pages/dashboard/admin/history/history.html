@@ -1,0 +1,81 @@
+<div class="history-container">
+
+  <div class="header">
+    <h2>Lịch sử mượn phòng</h2>
+  </div>
+
+  <!-- LOADING -->
+  <div *ngIf="loading" class="loading">
+    Đang tải dữ liệu...
+  </div>
+
+  <!-- ERROR -->
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <!-- TABLE -->
+  <table *ngIf="!loading && histories.length > 0">
+    <thead>
+      <tr>
+        <th>Ngày mượn</th>
+        <th>Bắt đầu</th>
+        <th>Kết thúc</th>
+        <th>Lý do</th>
+        <th>Trạng thái</th>
+        <th>Ghi chú admin</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let h of paginatedHistories">
+
+        <td>
+          {{ h.borrow_date | date:'dd/MM/yyyy' }}
+        </td>
+
+        <td>{{ h.start_time || '-' }}</td>
+
+        <td>{{ h.end_time || '-' }}</td>
+
+        <td>{{ h.reason || '-' }}</td>
+
+        <td>
+          <span class="status" [ngClass]="h.status">
+            {{ h.status || 'unknown' }}
+          </span>
+        </td>
+
+        <td>{{ h.admin_note || '-' }}</td>
+
+      </tr>
+    </tbody>
+  </table>
+  <!-- PAGINATION -->
+<div class="pagination">
+
+  <button
+    (click)="prevPage()" [disabled]="currentPage === 1"> ←
+  </button>
+
+  <span>
+    Trang {{ currentPage }} / {{ totalPages }}
+  </span>
+
+  <button
+    (click)="nextPage()" [disabled]="currentPage === totalPages"> →
+  </button>
+
+</div>
+
+  <!-- EMPTY -->
+  <div *ngIf="!loading && histories.length === 0" class="empty">
+    Chưa có dữ liệu lịch sử mượn phòng
+  </div>
+
+</div>
+<div class="back-container">
+    <button class="back-btn" (click)="goBack()">
+      Quay lại
+    </button>
+  </div>

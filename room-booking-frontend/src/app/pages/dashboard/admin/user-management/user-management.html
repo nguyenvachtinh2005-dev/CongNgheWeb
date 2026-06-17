@@ -1,0 +1,146 @@
+<div class="page-container">
+
+  <h1>Quản lý tài khoản</h1>
+
+  <!-- SEARCH -->
+  <div class="search-box">
+    <input [(ngModel)]="searchText" placeholder="Tìm kiếm theo user_ID..." />
+    <button (click)="onSearch()">Tìm kiếm</button>
+    <button (click)="resetSearch()">Reset</button>
+  </div>
+
+  <!-- TABLE -->
+  <table>
+
+    <thead>
+      <tr>
+
+        <th>
+          <input
+            type="checkbox"
+            [checked]="isAllSelected"
+            (change)="toggleAll($event)"
+          />
+        </th>
+
+        <th>ID</th>
+        <th>Họ tên</th>
+        <th>Email</th>
+        <th>User_ID</th>
+        <th>Người dùng</th>
+        <th>Khoa</th>
+        <th>Trạng thái</th>
+        <th>Mở/Khóa Tài Khoản</th>
+
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let user of users">
+
+        <td>
+          <input
+            type="checkbox"
+            [checked]="selectedIds.includes(user.id)"
+            (change)="onSelect(user.id, $event)"
+          />
+        </td>
+
+        <td>{{ user.id }}</td>
+
+        <td>
+          <a [routerLink]="['/admin/edit-password', user.id]">
+            {{ user.fullname }}
+          </a>
+        </td>
+
+        <td>{{ user.email }}</td>
+        <td>{{ user.user_id }}</td>
+        <td>{{ user.role }}</td>
+        <td>{{ user.faculty }}</td>
+
+        <td>
+          <span
+            [class.status-active]="user.status === 'active'"
+            [class.status-inactive]="user.status === 'inactive'">
+            {{ user.status }}
+          </span>
+        </td>
+
+        <td>
+
+          <button
+            *ngIf="user.status === 'active'"
+            class="btn-lock"
+            (click)="disableUser(user.id)">
+            Khóa
+          </button>
+
+          <button
+            *ngIf="user.status === 'inactive'"
+            class="btn-unlock"
+            (click)="enableUser(user.id)">
+            Mở khóa
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+  <!-- DELETE MANY -->
+  <button
+    class="btn-bulk-delete"
+    (click)="deleteSelected()"
+    [disabled]="selectedIds.length === 0">
+    Xóa tài khoản đã chọn
+  </button>
+
+  <!-- PAGINATION -->
+  <div class="pagination">
+    <button
+      (click)="prevPage()" [disabled]="currentPage === 1"> ←
+    </button>
+
+    <span>
+      Trang {{ currentPage }} / {{ totalPages }}
+    </span>
+
+    <button
+      (click)="nextPage()" [disabled]="currentPage === totalPages"> →
+    </button>
+  </div>
+
+</div>
+<!-- BACK BUTTON -->
+<div class="back-container">
+  <button
+    class="back-btn" (click)="goBack()"> Quay lại
+  </button>
+</div>
+<!-- TOAST -->
+<div class="toast" *ngIf="showToast">
+  {{ toastMessage }}
+</div>
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay" *ngIf="showConfirmModal">
+  <div class="modal-box">
+    <p>{{ confirmMessage }}</p>
+    <div class="modal-actions">
+      <button
+        class="btn-cancel"
+        (click)="closeConfirm()">
+        Hủy
+      </button>
+      <button
+        class="btn-ok"
+        (click)="confirmYes()">
+        Xác nhận
+      </button>
+    </div>
+  </div>
+</div>

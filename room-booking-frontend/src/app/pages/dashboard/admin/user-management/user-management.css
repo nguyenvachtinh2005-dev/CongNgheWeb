@@ -1,0 +1,279 @@
+.page-container{
+    width:100%;
+    padding:20px;
+}
+
+/* TITLE */
+h1{
+    text-align:center;
+    font-size:35px;
+    font-weight:700;
+    color:#001b44;
+    margin-bottom:20px;
+}
+
+/* SEARCH */
+.search-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.search-box input{
+    width:300px;
+    padding:10px 15px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    outline:none;
+    font-size:14px;
+}
+
+.search-box input:focus{
+    border-color:#0d6efd;
+}
+
+.search-box button{
+    border:none;
+    padding:10px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+.search-box button:first-of-type{
+    background:#0d6efd;
+    color:white;
+}
+
+.search-box button:first-of-type:hover{
+    background:#0b5ed7;
+}
+
+.search-box button:last-of-type{
+    background:#eb0505;
+    color:white;
+}
+
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+    border-radius:10px;
+    overflow:hidden;
+}
+
+thead{
+    background:#105dd2;
+    color:white;
+}
+
+td,
+th{
+    text-align:center;
+    padding:14px;
+    border-bottom:1px solid #ddd;
+}
+
+tbody tr:hover{
+    background:#f8f9fa;
+}
+
+/* STATUS */
+.status-active{
+    color:#198754;
+    font-weight:700;
+}
+
+.status-inactive{
+    color:#dc3545;
+    font-weight:700;
+}
+
+/* LOCK BUTTON */
+.btn-lock{
+    background:#dc3545;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.btn-lock:hover{
+    background:#bb2d3b;
+}
+
+/* UNLOCK BUTTON */
+.btn-unlock{
+    background:#198754;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.btn-unlock:hover{
+    background:#157347;
+}
+
+/* DELETE MANY */
+.btn-bulk-delete{
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    font-weight:600;
+    transition:.3s;
+    margin-top:15px;
+    margin-bottom:10px;
+}
+
+.btn-bulk-delete:disabled{
+    background:#d1d5db;
+    color:#6b7280;
+    cursor:not-allowed;
+}
+
+.btn-bulk-delete:not(:disabled){
+    background:#dc3545;
+    color:white;
+    cursor:pointer;
+}
+
+.btn-bulk-delete:not(:disabled):hover{
+    background:#bb2d3b;
+}
+
+/* PAGINATION */
+
+.pagination{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  margin-top:20px;
+}
+
+.pagination button{
+  background:#2563eb;
+  color:white;
+  border:none;
+  padding:10px 16px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.pagination button:hover{
+  opacity:.9;
+}
+
+.pagination button:disabled{
+  background:#d1d5db;
+  cursor:not-allowed;
+}
+
+.pagination span{
+  font-weight:600;
+}
+
+/* BACK BUTTON */
+.back-container{
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+}
+
+.back-btn{
+    background:#dc3545;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    font-weight:500;
+    transition:.3s;
+    margin-bottom: 10px;
+}
+
+.back-btn:hover{
+    background:#bb2d3b;
+}
+
+/* TOAST */
+.toast{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:#22c55e;
+    color:white;
+    padding:14px 24px;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:600;
+    box-shadow:0 4px 12px rgba(0,0,0,.2);
+    z-index:999999;
+}
+
+/* MODAL */
+.modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.5);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:99999;
+}
+
+.modal-box{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    width:350px;
+    text-align:center;
+}
+
+.modal-box p{
+    margin-bottom:20px;
+    font-size:16px;
+    font-weight:500;
+}
+
+.modal-actions{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+}
+
+.btn-cancel{
+    background:#6c757d;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.btn-cancel:hover{
+    background:#5c636a;
+}
+
+.btn-ok{
+    background:#dc3545;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.btn-ok:hover{
+    background:#bb2d3b;
+}

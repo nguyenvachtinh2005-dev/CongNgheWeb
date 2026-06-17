@@ -1,0 +1,328 @@
+<div class="login-container">
+
+    <div class="login-box">
+
+        <h1>Đăng Ký</h1>
+
+        <!-- CHỌN VAI TRÒ -->
+
+        <div
+            class="role-container"
+            *ngIf="!selectedRole">
+
+            <button
+                class="role-btn"
+                (click)="selectRole('student')">
+
+                Sinh viên
+
+            </button>
+
+            <button
+                class="role-btn"
+                (click)="selectRole('teacher')">
+
+                Giảng viên
+
+            </button>
+
+        </div>
+
+        <!-- FORM -->
+
+        <form
+            *ngIf="selectedRole"
+            (ngSubmit)="register()">
+
+            <!-- EMAIL -->
+
+            <input
+                type="email"
+                placeholder="Email"
+                name="email"
+                [(ngModel)]="email">
+
+            <p
+                class="error"
+                *ngIf="emailError">
+
+                {{ emailError }}
+
+            </p>
+
+            <!-- STUDENT -->
+
+            <div
+                class="user-form"
+                *ngIf="role === 'student'">
+
+                <input
+                    type="text"
+                    placeholder="Họ tên"
+                    name="fullname"
+                    [(ngModel)]="fullname">
+
+                <p
+                    class="error"
+                    *ngIf="fullnameError">
+
+                    {{ fullnameError }}
+
+                </p>
+
+                <input
+                    type="text"
+                    placeholder="Mã sinh viên"
+                    name="student_id"
+                    [(ngModel)]="user_id">
+
+                <p
+                    class="error"
+                    *ngIf="studentError">
+
+                    {{ studentError }}
+
+                </p>
+
+                <input
+                    type="text"
+                    placeholder="Khóa học"
+                    name="course"
+                    [(ngModel)]="course">
+
+                <p
+                    class="error"
+                    *ngIf="courseError">
+
+                    {{ courseError }}
+
+                </p>
+
+                <input
+                    type="text"
+                    placeholder="Khoa"
+                    name="faculty"
+                    [(ngModel)]="faculty">
+
+                <p
+                    class="error"
+                    *ngIf="facultyError">
+
+                    {{ facultyError }}
+
+                </p>
+
+                <input
+                    type="text"
+                    placeholder="Số điện thoại"
+                    name="phone"
+                    [(ngModel)]="phone">
+
+                <p
+                    class="error"
+                    *ngIf="phoneError">
+
+                    {{ phoneError }}
+
+                </p>
+
+            </div>
+
+            <!-- TEACHER -->
+
+            <div
+                class="user-form"
+                *ngIf="role === 'teacher'">
+
+                <input
+                    type="text"
+                    placeholder="Tên giảng viên"
+                    name="teacher_fullname"
+                    [(ngModel)]="fullname">
+
+                <p
+                    class="error"
+                    *ngIf="fullnameError">
+
+                    {{ fullnameError }}
+
+                </p>
+
+                <input
+                    type="text"
+                    placeholder="Mã giảng viên"
+                    name="teacher_id"
+                    [(ngModel)]="user_id">
+
+                <p
+                    class="error"
+                    *ngIf="studentError">
+
+                    {{ studentError }}
+
+                </p>
+
+                <input
+                    type="text"
+                    placeholder="Khoa"
+                    name="faculty"
+                    [(ngModel)]="faculty">
+
+                <p
+                    class="error"
+                    *ngIf="facultyError">
+
+                    {{ facultyError }}
+
+                </p>
+
+                <input
+                    type="text"
+                    placeholder="Số điện thoại"
+                    name="phone"
+                    [(ngModel)]="phone">
+
+                <p
+                    class="error"
+                    *ngIf="phoneError">
+
+                    {{ phoneError }}
+
+                </p>
+
+            </div>
+
+            <!-- PASSWORD -->
+
+            <div class="password-wrapper">
+
+                <input
+                    [type]="showPassword ? 'text' : 'password'"
+                    placeholder="Mật khẩu"
+                    name="password"
+                    [(ngModel)]="password">
+
+                <span
+                    class="toggle-password"
+                    (click)="showPassword = !showPassword">
+
+                    {{ showPassword ? 'Ẩn' : 'Hiện' }}
+
+                </span>
+
+            </div>
+
+            <p
+                class="error"
+                *ngIf="passwordError">
+
+                {{ passwordError }}
+
+            </p>
+
+            <!-- CONFIRM PASSWORD -->
+
+            <div class="password-wrapper">
+
+                <input
+                    [type]="showConfirmPassword ? 'text' : 'password'"
+                    placeholder="Nhập lại mật khẩu"
+                    name="confirmPassword"
+                    [(ngModel)]="confirmPassword">
+
+                <span
+                    class="toggle-password"
+                    (click)="showConfirmPassword = !showConfirmPassword">
+
+                    {{ showConfirmPassword ? 'Ẩn' : 'Hiện' }}
+
+                </span>
+
+            </div>
+
+            <p
+                class="error"
+                *ngIf="confirmPasswordError">
+
+                {{ confirmPasswordError }}
+
+            </p>
+
+            <!-- BUTTON -->
+
+            <button type="submit">
+
+                Đăng ký
+
+            </button>
+
+            <p>
+
+                Đã có tài khoản?
+
+                <a routerLink="/">
+
+                    Đăng nhập
+
+                </a>
+
+            </p>
+
+            <button
+                type="button"
+                class="back-btn"
+                (click)="backRole()">
+
+                ← Quay lại
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- POPUP MESSAGE -->
+
+<div
+    class="message-overlay"
+    *ngIf="showMessage">
+
+    <div class="message-box">
+
+        <h3
+            [class.success]="isSuccess"
+            [class.error-title]="!isSuccess">
+
+            {{ isSuccess ? 'Thông báo' : 'Lỗi' }}
+
+        </h3>
+
+        <p>
+
+            {{ message }}
+
+        </p>
+
+        <button
+            *ngIf="isSuccess"
+            class="btn-ok"
+            (click)="confirmSuccess()">
+
+            OK
+
+        </button>
+
+        <button
+            *ngIf="!isSuccess"
+            class="btn-close"
+            (click)="closeMessage()">
+
+            Đóng
+
+        </button>
+
+    </div>
+
+</div>

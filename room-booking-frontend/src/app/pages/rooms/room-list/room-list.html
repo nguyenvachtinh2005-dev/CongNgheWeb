@@ -1,0 +1,89 @@
+<div class="room-list-container">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h2>Danh sách phòng</h2>
+  </div>
+  <!-- Filter tòa nhà -->
+<div class="building-filter">
+
+  <button
+    *ngFor="let building of buildings"
+    class="filter-btn"
+    [class.active]="selectedBuilding === building"
+    (click)="filterByBuilding(building)"
+  >
+    {{ building === 'ALL' ? 'Tất cả' : building }}
+  </button>
+
+</div>
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">Đang tải danh sách phòng...</div>
+
+  <!-- Danh sách phòng dạng grid -->
+  <div class="room-grid" *ngIf="!loading">
+
+    <div class="room-card" *ngFor="let room of rooms">
+
+      <!-- Ảnh phòng -->
+      <div class="room-img">
+        <img *ngIf="room.image_url" [src]="room.image_url" alt="Ảnh phòng" />
+        <div class="no-img" *ngIf="!room.image_url">🏫</div>
+      </div>
+
+      <!-- Thông tin phòng -->
+      <div class="room-info">
+        <h3>{{ room.room_name }}</h3>
+        <p>📍 Dãy: <strong>{{ room.building || 'N/A' }}</strong></p>
+        <p>👥 Sức chứa: <strong>{{ room.capacity }} người</strong></p>
+        <p>📋 Loại: <strong>{{ getRoomTypeLabel(room.room_type) }}</strong></p>
+        <span [class]="'status-badge ' + getStatusClass(room.status)">
+          {{ getStatusLabel(room.status) }}
+        </span>
+      </div>
+
+      <!-- Nút đặt phòng — disabled nếu phòng không còn trống -->
+      <div class="room-action">
+        <button
+          class="btn-book"
+          [disabled]="room.status !== 'available'"
+          (click)="goBookRoom(room)"
+        >
+          Đặt phòng
+        </button>
+      </div>
+    </div>
+
+    <div class="empty" *ngIf="rooms.length === 0">
+      Không tìm thấy phòng nào.
+    </div>
+
+  </div>
+
+  <!-- Phân trang -->
+  <div class="pagination" *ngIf="totalPages > 1">
+    <button
+      class="page-btn"
+      (click)="goPage(currentPage - 1)"
+      [disabled]="currentPage === 1"
+    >‹</button>
+
+    <button
+      *ngFor="let p of getPages()"
+      class="page-btn"
+      [class.active]="p === currentPage"
+      (click)="goPage(p)"
+    >{{ p }}</button>
+
+    <button
+      class="page-btn"
+      (click)="goPage(currentPage + 1)"
+      [disabled]="currentPage === totalPages"
+    >›</button>
+  </div>
+</div>
+<div class="back-container">
+  <button
+    class="back-btn" (click)="goBack()"> Quay lại
+  </button>
+</div>

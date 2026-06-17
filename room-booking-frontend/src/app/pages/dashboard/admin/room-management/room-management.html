@@ -1,0 +1,195 @@
+<div class="room-container">
+
+  <h2>Quản lý phòng học</h2>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+
+    <input
+      type="text"
+      [(ngModel)]="searchText"
+      placeholder="Tìm phòng..."
+    />
+
+    <button
+      class="search-btn"
+      (click)="onSearch()">
+      Tìm
+    </button>
+    <tr *ngIf="rooms.length === 0"></tr>
+
+    <button
+      class="reset-btn"
+      (click)="resetSearch()">
+      Reset
+    </button>
+
+    <button
+      class="add-btn"
+      routerLink="/admin/add-room">
+      ➕ Thêm phòng
+    </button>
+
+    <button
+      class="delete-btn"
+      (click)="deleteSelected()">
+      Xóa đã chọn
+    </button>
+
+  </div>
+
+  <!-- TABLE -->
+  <table>
+
+    <thead>
+
+      <tr>
+
+        <th>
+          <input
+            type="checkbox"
+            [checked]="isAllSelected"
+            (change)="toggleAll($event)"
+          />
+        </th>
+
+        <th>ID</th>
+        <th>Tòa</th>
+        <th>Tầng</th>
+        <th>Phòng</th>
+        <th>Loại</th>
+        <th>Sức chứa</th>
+        <th>Trạng thái</th>
+        <th>Thao tác</th>
+
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let room of rooms">
+
+        <td>
+
+          <input
+            type="checkbox"
+            [checked]="selectedIds.includes(room.id)"
+            (change)="onSelect(room.id,$event)"
+          />
+
+        </td>
+
+        <td>{{ room.id }}</td>
+        <td>{{ room.building }}</td>
+        <td>{{ room.floor }}</td>
+        <td>{{ room.room_name }}</td>
+        <td>{{ room.room_type }}</td>
+        <td>{{ room.capacity }}</td>
+
+        <td>
+
+          <select
+            [(ngModel)]="room.status"
+            (change)="changeStatus(room)"
+          >
+
+            <option value="available">
+              Hoạt động
+            </option>
+
+            <option value="busy">
+              Đang sử dụng
+            </option>
+
+            <option value="maintenance">
+              Bảo trì
+            </option>
+
+          </select>
+
+        </td>
+
+        <td>
+
+          <button
+            class="edit-btn"
+            [routerLink]="['/admin/edit-room', room.id]">
+            Sửa
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+  <!-- PAGINATION -->
+  <div class="pagination">
+    <button
+      (click)="prevPage()" [disabled]="currentPage === 1"> ←
+    </button>
+
+    <span>
+      Trang {{ currentPage }} / {{ totalPages }}
+    </span>
+
+    <button
+      (click)="nextPage()" [disabled]="currentPage === totalPages"> →
+    </button>
+  </div>
+
+  <!-- BACK -->
+  <div class="back-wrapper">
+
+    <button
+      class="back-btn"
+      (click)="goBack()">
+      Quay lại
+    </button>
+
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div
+  class="toast"
+  *ngIf="showToast">
+
+  {{ toastMessage }}
+
+</div>
+
+<!-- CONFIRM MODAL -->
+<div
+  class="modal-overlay"
+  *ngIf="showConfirmModal">
+
+  <div class="modal-box">
+
+    <p>
+      {{ confirmMessage }}
+    </p>
+
+    <div class="modal-actions">
+
+      <button
+        class="btn-cancel"
+        (click)="closeConfirm()">
+        Hủy
+      </button>
+
+      <button
+        class="btn-ok"
+        (click)="confirmYes()">
+        Xác nhận
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

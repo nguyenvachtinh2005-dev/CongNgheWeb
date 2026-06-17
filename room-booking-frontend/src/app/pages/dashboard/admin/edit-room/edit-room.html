@@ -1,0 +1,56 @@
+<!-- 🔥 LOGIN/REGISTER STYLE POPUP -->
+<div class="popup-overlay" *ngIf="showPopup">
+  <div class="popup-box" [ngClass]="popupType">
+    {{ popupMessage }}
+  </div>
+</div>
+
+<div class="form-container">
+
+  <h2>✏️ Chỉnh Sửa Phòng</h2>
+
+  <div class="form-group">
+
+    <label>ID</label>
+    <input type="number" [(ngModel)]="room.id" readonly>
+
+    <label>Tên phòng</label>
+    <input type="text" [(ngModel)]="room.room_name" readonly>
+
+    <label>Tòa</label>
+    <input type="text" [(ngModel)]="room.building" readonly>
+
+    <label>Tầng</label>
+    <input type="number" [(ngModel)]="room.floor" readonly>
+
+    <label>Loại phòng</label>
+    <select [(ngModel)]="room.room_type">
+      <option value="classroom">Phòng học</option>
+      <option value="meeting">Phòng họp</option>
+      <option value="large">Phòng lớn</option>
+      <option value="small">Phòng nhỏ</option>
+    </select>
+
+    <label>Sức chứa</label>
+    <input type="number" [(ngModel)]="room.capacity">
+
+    <label>Trạng thái</label>
+    <select [(ngModel)]="room.status">
+      <option value="available">Hoạt động</option>
+      <option value="busy">Đang sử dụng</option>
+      <option value="maintenance">Bảo trì</option>
+    </select>
+
+    <label>Ghi chú</label>
+    <textarea rows="5" [(ngModel)]="room.note"></textarea>
+  <div class="actions">
+    <button class="save-btn" (click)="updateRoom()">
+      Cập nhật
+    </button>
+
+    <button class="back-btn" (click)="goBack()">
+      Quay lại
+    </button>
+  </div>
+  </div>
+</div>

@@ -1,0 +1,55 @@
+.container{
+
+    padding:40px;
+
+}
+
+h1{
+
+    margin-bottom:30px;
+
+    color:#2563eb;
+
+}
+
+.menu{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:20px;
+
+}
+
+.card{
+
+    background:#2563eb;
+
+    color:white;
+
+    padding:40px;
+
+    border-radius:10px;
+
+    text-align:center;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+}
+
+.card:hover{
+
+    background:#1d4ed8;
+
+    transform:scale(1.03);
+
+}
+.card-icon {
+    font-size: 36px;
+}

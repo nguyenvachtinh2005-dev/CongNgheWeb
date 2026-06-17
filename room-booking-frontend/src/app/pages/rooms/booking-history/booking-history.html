@@ -1,0 +1,62 @@
+<div class="history-container">
+
+  <!-- Header -->
+  <div class="page-header">
+    <button class="btn-back" (click)="goBack()">← Quay lại</button>
+    <h2>Lịch sử đăng ký phòng</h2>
+  </div>
+
+  <!-- Tổng số + link sang trạng thái -->
+  <div class="summary-bar" *ngIf="!loading">
+    <span>Tổng cộng: <strong>{{ allBookings.length }}</strong> yêu cầu</span>
+    <button class="btn-link" (click)="goStatus()">Xem trạng thái hiện tại →</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">Đang tải lịch sử...</div>
+
+  <div *ngIf="!loading">
+
+    <!-- Bảng lịch sử -->
+    <div class="table-wrapper" *ngIf="allBookings.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Phòng</th>
+            <th>Ngày mượn</th>
+            <th>Giờ</th>
+            <th>Mục đích</th>
+            <th>Trạng thái</th>
+            <th>Ghi chú admin</th>
+            <th>Thời gian gửi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let b of allBookings; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td><strong>{{ b.room_name }}</strong></td>
+            <td>{{ formatDate(b.booking_date) }}</td>
+            <td>{{ b.start_time }} – {{ b.end_time }}</td>
+            <td>{{ b.purpose }}</td>
+            <td>
+              <span [class]="'status-tag ' + getStatusClass(b.status)">
+                {{ getStatusLabel(b.status) }}
+              </span>
+            </td>
+            <td>
+              <span *ngIf="b.admin_note" class="reject-note">{{ b.admin_note }}</span>
+              <span *ngIf="!b.admin_note" class="no-note">—</span>
+            </td>
+            <td>{{ formatDateTime(b.created_at) }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty" *ngIf="allBookings.length === 0">
+      Bạn chưa có lịch sử đăng ký phòng nào.
+    </div>
+
+  </div>
+
+</div>

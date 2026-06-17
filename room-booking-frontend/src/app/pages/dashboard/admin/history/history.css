@@ -1,0 +1,158 @@
+
+/* ===== TABLE CONTAINER ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  font-family: "Segoe UI", sans-serif;
+}
+h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+/* ===== HEADER ===== */
+thead {
+  background: linear-gradient(90deg, #2c3e50, #34495e);
+  color: #fff;
+}
+
+thead th {
+  padding: 14px 12px;
+  font-size: 14px;
+  text-align: left;
+  font-weight: 600;
+}
+
+/* ===== BODY ===== */
+tbody td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  color: #333;
+}
+
+/* hover row */
+tbody tr {
+  transition: 0.2s ease;
+}
+
+tbody tr:hover {
+  background: #f5f9ff;
+}
+
+/* zebra rows */
+tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+/* ===== STATUS BASE ===== */
+.status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+  text-transform: capitalize;
+  letter-spacing: 0.3px;
+}
+
+/* ===== APPROVED - GREEN ===== */
+.approved {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+/* ===== REJECTED - RED ===== */
+.rejected {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* ===== PENDING ===== */
+.pending {
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+}
+
+/* ===== UNKNOWN ===== */
+.unknown {
+  background: #e2e3e5;
+  color: #6c757d;
+  border: 1px solid #d6d8db;
+}
+
+/* ===== TABLE WRAPPER ===== */
+.table-container {
+  padding: 10px;
+  background: #f4f6f9;
+  border-radius: 12px;
+}
+
+/* =======================
+   BACK BUTTON (FIXED)
+======================= */
+
+.back-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.back-btn {
+  background: #e60707;   /* đỏ cố định */
+  color: white;          /* chữ trắng */
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* KHÔNG hover đổi màu */
+.back-btn:hover {
+  background: #e60707;
+  color: white;
+}
+/* PAGINATION */
+
+.pagination{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  margin-top:20px;
+}
+
+.pagination button{
+  border:none;
+  padding:10px 16px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:.3s;
+
+  background:#2563eb;
+  color:white;
+}
+
+.pagination button:hover:not(:disabled){
+  opacity:.9;
+}
+
+.pagination button:disabled{
+  background:#d1d5db;
+  color:#6b7280;
+  cursor:not-allowed;
+}
+
+.pagination span{
+  font-weight:600;
+}

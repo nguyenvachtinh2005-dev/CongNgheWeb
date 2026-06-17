@@ -1,0 +1,97 @@
+header{
+
+    width:calc(100% - 20px);
+
+    height:70px;
+
+    background:#2563eb;
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:0 40px;
+
+    box-sizing:border-box;
+
+    border-radius:10px;
+
+    margin:5px auto 0 auto;
+
+    position:relative;
+
+}
+
+/* LOGO */
+
+.logo{
+
+    font-size:22px;
+
+    font-weight:bold;
+
+}
+
+/* MENU GIỮA */
+
+.center-menu{
+
+    position:absolute;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    display:flex;
+
+    gap:30px;
+
+}
+
+.center-menu a{
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:17px;
+
+    font-weight:500;
+
+    cursor:pointer;
+
+}
+
+/* USER + LOGOUT */
+
+.right-section{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+.right-section button{
+
+    padding:10px 15px;
+
+    border:none;
+
+    background:white;
+
+    color:#2563eb;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+}

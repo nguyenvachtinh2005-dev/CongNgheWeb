@@ -1,0 +1,79 @@
+<div class="status-container">
+
+  <!-- Header -->
+  <div class="page-header">
+    <button class="btn-back" (click)="goBack()">← Quay lại</button>
+    <h2>Trạng thái yêu cầu mượn phòng</h2>
+  </div>
+
+  <!-- Khu vực thông báo từ admin -->
+  <div class="notif-section" *ngIf="notifications.length > 0">
+    <h3>
+      🔔 Thông báo
+      <span class="badge-unread" *ngIf="unreadCount > 0">{{ unreadCount }} mới</span>
+    </h3>
+
+    <!-- Từng thông báo — click để đánh dấu đã đọc -->
+    <div
+      *ngFor="let n of notifications"
+      class="notif-item"
+      [class.unread]="!n.is_read"
+      (click)="markRead(n)"
+    >
+      <div class="notif-title">{{ n.title }}</div>
+      <div class="notif-message">{{ n.message }}</div>
+      <div class="notif-time">{{ formatDate(n.created_at) }}</div>
+      <!-- Chấm đỏ nếu chưa đọc -->
+      <span class="dot-unread" *ngIf="!n.is_read"></span>
+    </div>
+  </div>
+
+  <!-- Tab lọc trạng thái -->
+  <div class="filter-tabs">
+    <button [class.active]="filterStatus === 'pending'" (click)="setFilter('pending')">⏳ Chờ duyệt</button>
+    <button [class.active]="filterStatus === 'rejected'" (click)="setFilter('rejected')">❌ Bị từ chối</button>
+    <button [class.active]="filterStatus === 'approved'" (click)="setFilter('approved')">✅ Đã duyệt</button>
+    <button [class.active]="filterStatus === 'all'" (click)="setFilter('all')">📋 Tất cả</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">Đang tải dữ liệu...</div>
+
+  <div *ngIf="!loading">
+
+    <!-- Từng card yêu cầu -->
+    <div class="booking-card" *ngFor="let b of filteredBookings">
+
+      <div class="booking-header">
+        <h4>{{ b.room_name }}</h4>
+        <span [class]="'status-tag ' + getStatusClass(b.status)">
+          {{ getStatusLabel(b.status) }}
+        </span>
+      </div>
+
+      <div class="booking-body">
+        <p>📅 Ngày: <strong>{{ formatDate(b.booking_date) }}</strong></p>
+        <p>⏰ Giờ: <strong>{{ b.start_time }} – {{ b.end_time }}</strong></p>
+        <p>📝 Mục đích: <strong>{{ b.purpose }}</strong></p>
+        <!-- Hiện lý do từ chối nếu bị reject -->
+        <p *ngIf="b.admin_note" class="reject-reason">
+          ⚠️ Lý do từ chối: <strong>{{ b.admin_note }}</strong>
+        </p>
+        <p class="created-at">Gửi lúc: {{ formatDate(b.created_at) }}</p>
+      </div>
+
+    </div>
+
+    <div class="empty" *ngIf="filteredBookings.length === 0">
+      Không có yêu cầu nào với trạng thái này.
+    </div>
+
+  </div>
+
+  <!-- Link sang lịch sử -->
+  <div class="go-history">
+    <button class="btn-history" (click)="goHistory()">
+      📖 Xem lịch sử đăng ký đầy đủ →
+    </button>
+  </div>
+
+</div>

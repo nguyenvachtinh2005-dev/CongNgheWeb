@@ -1,0 +1,26 @@
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+app-root {
+    display: block;
+    min-height: 100vh;
+}
+
+/* MAIN LAYOUT */
+.app-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.content{
+  flex:1;
+}
+
+/* FIX CỨNG FOOTER */
+app-footer {
+    margin-top: auto;
+}

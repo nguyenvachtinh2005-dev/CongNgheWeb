@@ -1,0 +1,124 @@
+.form-container{
+  width:650px;
+  margin:30px auto;
+  background:#fff;
+  padding:25px;
+  border-radius:10px;
+  box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+h2{
+  text-align:center;
+  margin-bottom:20px;
+  color:#0d6efd;
+}
+
+.form-group{
+  display:flex;
+  flex-direction:column;
+  margin-bottom:15px;
+}
+
+.form-group label{
+  font-weight:bold;
+  margin-bottom:5px;
+}
+
+.form-group input,
+.form-group select{
+  padding:10px;
+  border:1px solid #ddd;
+  border-radius:6px;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+  outline:none;
+  border-color:#0d6efd;
+}
+
+.actions{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin-top:20px;
+}
+
+.save-btn{
+  background:#198754;
+  color:white;
+  border:none;
+  padding:10px 20px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.back-btn{
+  background:#6c757d;
+  color:white;
+  border:none;
+  padding:10px 20px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.save-btn:hover,
+.back-btn:hover{
+  opacity:.9;
+}
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.4);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 999999;
+}
+
+/* BOX CHUNG */
+.popup-box {
+  min-width: 280px;
+  max-width: 400px;
+  padding: 20px 26px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 18px;   /* 🔥 to hơn */
+  font-weight: 700;  /* 🔥 đậm hơn */
+  line-height: 1.4;
+  background: #fff;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  animation: pop 0.2s ease;
+}
+
+/* SUCCESS */
+.popup-box.success {
+  border-left: 6px solid #198754;
+  color: #198754;
+  background: #eafaf1;
+}
+
+/* ERROR */
+.popup-box.error {
+  border-left: 6px solid #dc3545;
+  color: #dc3545;
+  background: #fdeaea;
+}
+
+/* ANIMATION */
+@keyframes pop {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

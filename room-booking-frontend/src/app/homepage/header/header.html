@@ -1,0 +1,29 @@
+<header>
+
+    <div class="logo">
+        Đăng Ký Phòng Trực Tuyế
+    </div>
+
+    <nav class="center-menu">
+
+        <a (click)="goHome()">
+            Trang chủ
+        </a>
+        <a [routerLink]="['/contact']">
+            Liên hệ
+        </a>
+
+    </nav>
+
+    <div class="right-section">
+
+        <span *ngIf="fullname">
+            Xin chào, {{fullname}}
+        </span>
+        <button *ngIf="showLogoutButton" (click)="logout()">
+            Đăng xuất
+        </button>
+
+    </div>
+
+</header>

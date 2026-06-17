@@ -1,0 +1,38 @@
+
+<div *ngIf="showMessage" class="popup">
+    <div class="popup-content">
+      <h2>{{ message }}</h2>
+      <button *ngIf="!isSuccess" class="btn-close" (click)="closeMessage()"> Đóng </button>
+
+      <button *ngIf="isSuccess" class="btn-ok" (click)="confirmSuccess()"> OK </button>
+  </div>
+
+</div>
+
+<div class="login-container">
+  <div class="login-box">
+    <h1>Đăng nhập</h1>
+    <input type="email" placeholder="Email" [(ngModel)]="email">
+    <p class="error" *ngIf="emailError"> {{ emailError }} </p>
+
+    <div class="password-wrapper">
+
+      <input [type]="showPassword ? 'text' : 'password'" placeholder="Mật khẩu" [(ngModel)]="password">
+
+      <span
+        class="toggle-password"
+        (click)="showPassword = !showPassword">
+
+        {{ showPassword ? 'Ẩn' : 'Hiện' }}
+
+      </span>
+
+    </div>
+
+    <p class="error" *ngIf="passwordError">  {{ passwordError }}</p>
+    <button type="button" (click)="login()"> Đăng nhập </button>
+    <p> Chưa có tài khoản?
+        <a routerLink="/register"> Đăng ký </a>
+    </p>
+  </div>
+</div>

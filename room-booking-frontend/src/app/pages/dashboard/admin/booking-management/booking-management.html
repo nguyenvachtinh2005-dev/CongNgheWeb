@@ -1,0 +1,144 @@
+<div class="container">
+
+  <h2>Quản lý đăng ký mượn phòng</h2>
+
+  <!-- MESSAGE -->
+  <div
+  class="message"
+  *ngIf="message"
+  [ngClass]="messageType">
+
+  {{ message }}
+
+</div>
+
+  <table>
+
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Họ tên</th>
+        <th>Role</th>
+        <th>Khoa</th>
+        <th>Phòng</th>
+        <th>Ngày mượn</th>
+        <th>Giờ bắt đầu</th>
+        <th>Giờ kết thúc</th>
+        <th>Lý do</th>
+        <th>Trạng thái</th>
+        <th>Ghi chú</th>
+        <th>Thao tác</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let b of paginatedBookings">
+
+        <td>{{b.id}}</td>
+        <td>{{b.fullname}}</td>
+        <td>{{b.role}}</td>
+        <td>{{b.faculty || '-'}}</td>
+        <td>{{b.room_name}}</td>
+        <td>{{b.borrow_date}}</td>
+        <td>{{b.start_time}}</td>
+        <td>{{b.end_time}}</td>
+
+        <td>{{b.reason}}</td>
+
+        <td>
+          <span [class]="b.status">{{b.status}}</span>
+        </td>
+
+        <td>{{b.admin_note || '-'}}</td>
+
+        <td>
+
+          <button
+            [disabled]="b.status !== 'pending'"
+            (click)="approve(b.id)">
+            Duyệt
+          </button>
+
+          <button
+            [disabled]="b.status !== 'pending'"
+            (click)="openReject(b.id)">
+            Từ chối
+          </button>
+
+        </td>
+
+      </tr>
+    </tbody>
+    
+
+  </table>
+  
+<!-- PAGINATION -->
+<div class="pagination">
+  <button
+    (click)="prevPage()" [disabled]="currentPage === 1"> ←
+  </button>
+
+  <span>
+    Trang {{ currentPage }} / {{ totalPages }}
+  </span>
+
+  <button
+    (click)="nextPage()" [disabled]="currentPage === totalPages"> →
+  </button>
+</div>
+
+  <!-- NÚT QUAY LẠI -->
+  <div class="back-container">
+    <button class="back-btn" (click)="goBack()">
+      Quay lại
+    </button>
+  </div>
+
+</div>
+
+<!-- MODAL REJECT -->
+ <!-- MODAL APPROVE -->
+<div class="modal" *ngIf="showApproveBox">
+
+  <div class="modal-box">
+
+    <h3>
+      Xác nhận duyệt yêu cầu?
+    </h3>
+
+    <div class="modal-actions">
+
+      <button (click)="confirmApprove()">
+        Duyệt
+      </button>
+
+      <button (click)="showApproveBox = false">
+        Hủy
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+<div class="modal" *ngIf="showRejectBox">
+
+  <div class="modal-box">
+
+    <h3>Nhập lý do từ chối</h3>
+
+    <input
+      type="text"
+      [(ngModel)]="rejectReason"
+      placeholder="Nhập lý do..."
+    />
+
+    <div class="modal-actions">
+      <button (click)="confirmReject()">OK</button>
+      <button (click)="showRejectBox=false">Hủy</button>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,27 @@
+.box{
+    padding:20px;
+    margin:10px 0;
+    background:#f2f2f2;
+}
+.back-btn{
+    display: block;
+    margin: 20px auto;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.back-btn:hover{
+    background-color: #bb2d3b;
+    transform: scale(1.05);
+}
+
+.back-btn:active{
+    transform: scale(0.98);
+}
